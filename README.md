@@ -1,6 +1,6 @@
-# Лабораторная работа № 2 «Обработка числовых рядов»
+# Лабораторная работа № 3 «Обработка массивов»
 
-К решателю из первой работы добавлены статистика, суммирование рядов и численное интегрирование.
+Добавлены генерация целых чисел, четыре сортировки и двоичный поиск в упорядоченном массиве.
 
 ## Запуск
 
@@ -8,14 +8,13 @@
 
 ```text
 python mathtool.py --help
-python mathtool.py solve -c 2 -a 1 -b -3
-python mathtool.py stats --input numbers.txt
-python mathtool.py series --func sqplus --eps 0.0001
-python mathtool.py integrate --func ratio --from 0 --to 20 --steps 1000
+python mathtool.py fill -c 20 --min -10 --max 10 --seed 1 -o small.txt
+python mathtool.py sort -m counting -i small.txt -o sorted.txt
+python mathtool.py search -v 5 -i sorted.txt
 ```
 
-Для ввода коэффициентов с клавиатуры выполните `python mathtool.py solve`. Команда `stats` без файла читает стандартный ввод до EOF. В Windows при ручном вводе нажмите Ctrl+Z и Enter.
+Команды для массивов без входного файла читают числа до пустой строки или EOF. Разделители — пробельные символы и запятые. У `search` позиция в выводе начинается с единицы.
 
 ## Проверка
 
-В `tests.txt` записаны команды, входные данные, ожидаемые потоки вывода и коды возврата.
+В `tests.txt` записаны команды, входные данные, ожидаемые потоки вывода и коды возврата. Там же приведены три замера для каждой пары размера и метода.
