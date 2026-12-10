@@ -18,6 +18,17 @@ def bubble(values, descending=False):
             break
 
 
+def selection(values, descending=False):
+    """Ставит выбранный минимум или максимум в начало оставшейся части."""
+    for start in range(len(values) - 1):
+        best = start
+        for i in range(start + 1, len(values)):
+            if out_of_order(values[best], values[i], descending):
+                best = i
+        values[start], values[best] = values[best], values[start]
+
+
 METHODS = {
     "bubble": bubble,
+    "selection": selection,
 }
