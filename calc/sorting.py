@@ -28,7 +28,19 @@ def selection(values, descending=False):
         values[start], values[best] = values[best], values[start]
 
 
+def insertion(values, descending=False):
+    """Вставляет очередной элемент в упорядоченную часть массива."""
+    for i in range(1, len(values)):
+        current = values[i]
+        position = i
+        while position > 0 and out_of_order(values[position - 1], current, descending):
+            values[position] = values[position - 1]
+            position -= 1
+        values[position] = current
+
+
 METHODS = {
     "bubble": bubble,
     "selection": selection,
+    "insertion": insertion,
 }
