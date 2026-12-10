@@ -155,6 +155,21 @@ def handle_sort(args):
     return 0
 
 
+def handle_search(args):
+    """Ищет значение и печатает его позицию с единицы."""
+    if abs(args.value) > arrays.MAX_SEARCH:
+        raise ValueError(f"модуль искомого числа не больше {arrays.MAX_SEARCH}")
+
+    values = read_array(args.input)
+    arrays.check_ascending(values)
+    index = arrays.binary_search(values, args.value)
+    if index is None:
+        print(f"Значение {args.value} не найдено.")
+        return 1
+    print(f"Значение {args.value} имеет элемент с индексом {index + 1}.")
+    return 0
+
+
 HANDLERS = {
     "solve": handle_solve,
     "stats": handle_stats,
@@ -162,6 +177,7 @@ HANDLERS = {
     "integrate": handle_integrate,
     "fill": handle_fill,
     "sort": handle_sort,
+    "search": handle_search,
 }
 
 

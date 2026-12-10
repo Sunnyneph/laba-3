@@ -34,3 +34,25 @@ def fill(count, low=MIN_VALUE, high=MAX_VALUE, seed=None):
 
     rng = random.Random(seed)
     return [rng.randint(low, high) for _ in range(count)]
+
+
+def check_ascending(values):
+    """Проверяет порядок перед двоичным поиском."""
+    for i in range(1, len(values)):
+        if values[i - 1] > values[i]:
+            raise ValueError("массив не упорядочен по возрастанию")
+
+
+def binary_search(values, target):
+    """Возвращает индекс найденного элемента с нуля или None."""
+    left = 0
+    right = len(values) - 1
+    while left <= right:
+        middle = (left + right) // 2
+        if values[middle] == target:
+            return middle
+        if values[middle] < target:
+            left = middle + 1
+        else:
+            right = middle - 1
+    return None

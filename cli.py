@@ -69,6 +69,11 @@ def build_parser():
     sort.add_argument("-i", "--input", help="файл с массивом")
     sort.add_argument("-o", "--output", help="файл для результата")
 
+    search = commands.add_parser("search", help="двоичный поиск значения", allow_abbrev=False)
+    search.add_argument(
+        "-v", "--value", type=int, required=True, help=f"целое число, модуль до {arrays.MAX_SEARCH}"
+    )
+    search.add_argument("-i", "--input", help="файл с массивом по возрастанию")
     return parser
 
 
