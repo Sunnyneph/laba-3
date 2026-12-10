@@ -39,8 +39,25 @@ def insertion(values, descending=False):
         values[position] = current
 
 
+def counting(values, descending=False):
+    """Считает вхождения каждого значения и записывает их в нужном порядке."""
+    counts = [0] * (MAX_VALUE - MIN_VALUE + 1)
+    for value in values:
+        counts[value - MIN_VALUE] += 1
+
+    indexes = range(len(counts))
+    if descending:
+        indexes = reversed(indexes)
+    position = 0
+    for index in indexes:
+        for _ in range(counts[index]):
+            values[position] = index + MIN_VALUE
+            position += 1
+
+
 METHODS = {
     "bubble": bubble,
     "selection": selection,
     "insertion": insertion,
+    "counting": counting,
 }
