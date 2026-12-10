@@ -1,7 +1,7 @@
 import math
 import sys
 
-from calc import equation, integration, series, stats
+from calc import arrays, equation, integration, series, stats
 from cli import build_parser, normalize_float_options
 
 
@@ -100,6 +100,32 @@ def handle_integrate(args):
     print(formula)
     print(f"Значение интеграла: {result:.4f}")
     return 0
+
+
+def read_array(path):
+    """Читает массив из файла или из stdin до пустой строки либо EOF."""
+    if path is not None:
+        with open(path, encoding="utf-8-sig") as source:
+            return arrays.parse_values(source.read())
+
+    print("Введите элементы массива. Пустая строка завершает ввод:", file=sys.stderr)
+    lines = []
+    for line in sys.stdin:
+        if not line.strip():
+            break
+        lines.append(line)
+    return arrays.parse_values(" ".join(lines))
+
+
+def write_array(values, path):
+    """Выводит массив или записывает его одной строкой в UTF-8."""
+    text = " ".join(str(value) for value in values)
+    if path is None:
+        print(text)
+    else:
+        with open(path, "w", encoding="utf-8", newline="\n") as output:
+            output.write(text + "\n")
+        print(f"Записано элементов: {len(values)} в файл {path}")
 
 
 HANDLERS = {

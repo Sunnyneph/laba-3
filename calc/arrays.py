@@ -1,0 +1,22 @@
+MIN_VALUE = -100
+MAX_VALUE = 100
+MAX_COUNT = 1_000_000
+MAX_SEARCH = 1_000
+
+
+def parse_values(text):
+    """Преобразует входную строку в массив и проверяет его границы."""
+    words = text.replace(",", " ").split()
+    if not 1 <= len(words) <= MAX_COUNT:
+        raise ValueError(f"количество элементов вне диапазона 1..{MAX_COUNT}")
+
+    values = []
+    for word in words:
+        try:
+            value = int(word)
+        except ValueError:
+            raise ValueError(f"{word} не является целым числом") from None
+        if not MIN_VALUE <= value <= MAX_VALUE:
+            raise ValueError(f"элементы должны быть в диапазоне {MIN_VALUE}..{MAX_VALUE}")
+        values.append(value)
+    return values

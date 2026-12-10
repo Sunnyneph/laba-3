@@ -1,6 +1,6 @@
 import argparse
 
-from calc import equation, integration, series, stats
+from calc import arrays, equation, integration, series, stats
 
 
 def build_parser():
@@ -51,6 +51,7 @@ def build_parser():
     integrate.add_argument(
         "--steps", type=int, required=True, help=f"число прямоугольников от 1 до {integration.MAX_STEPS}"
     )
+
     return parser
 
 
