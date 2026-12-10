@@ -1,6 +1,6 @@
 import argparse
 
-from calc import arrays, equation, integration, series, stats
+from calc import arrays, equation, integration, series, sorting, stats
 
 
 def build_parser():
@@ -62,6 +62,12 @@ def build_parser():
     fill.add_argument("--max", type=int, default=arrays.MAX_VALUE, help="верхняя граница значений")
     fill.add_argument("--seed", type=int, help="начальное значение генератора")
     fill.add_argument("-o", "--output", help="файл для созданного массива")
+
+    sort = commands.add_parser("sort", help="отсортировать массив", allow_abbrev=False)
+    sort.add_argument("-m", "--method", choices=sorting.METHODS, required=True, help="название метода")
+    sort.add_argument("--order", choices=("asc", "desc"), default="asc", help="направление сортировки")
+    sort.add_argument("-i", "--input", help="файл с массивом")
+    sort.add_argument("-o", "--output", help="файл для результата")
 
     return parser
 

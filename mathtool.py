@@ -1,7 +1,8 @@
 import math
 import sys
+import time
 
-from calc import arrays, equation, integration, series, stats
+from calc import arrays, equation, integration, series, sorting, stats
 from cli import build_parser, normalize_float_options
 
 
@@ -128,10 +129,29 @@ def write_array(values, path):
         print(f"Записано элементов: {len(values)} в файл {path}")
 
 
+def measure(name, operation, parameters):
+    """Измеряет расчёт без чтения и записи данных."""
+    start = time.perf_counter()
+    result = operation(*parameters)
+    elapsed = time.perf_counter() - start
+    print(f"Время операции {name}: {elapsed:.6f} с", file=sys.stderr)
+    return result
+
+
 def handle_fill(args):
     """Генерирует массив и выводит его или записывает в файл."""
     values = arrays.fill(args.count, args.min, args.max, args.seed)
     write_array(values, args.output)
+    return 0
+
+
+def handle_sort(args):
+    """Сортирует массив выбранным методом и записывает результат."""
+    values = read_array(args.input)
+    method = sorting.METHODS[args.method]
+    measure(f"sort ({args.method})", method, (values, args.order == "desc"))
+    write_array(values, args.output)
+    print("Массив отсортирован.")
     return 0
 
 
@@ -141,6 +161,7 @@ HANDLERS = {
     "series": handle_series,
     "integrate": handle_integrate,
     "fill": handle_fill,
+    "sort": handle_sort,
 }
 
 
