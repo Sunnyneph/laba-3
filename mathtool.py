@@ -128,11 +128,19 @@ def write_array(values, path):
         print(f"Записано элементов: {len(values)} в файл {path}")
 
 
+def handle_fill(args):
+    """Генерирует массив и выводит его или записывает в файл."""
+    values = arrays.fill(args.count, args.min, args.max, args.seed)
+    write_array(values, args.output)
+    return 0
+
+
 HANDLERS = {
     "solve": handle_solve,
     "stats": handle_stats,
     "series": handle_series,
     "integrate": handle_integrate,
+    "fill": handle_fill,
 }
 
 

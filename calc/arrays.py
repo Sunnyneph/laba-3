@@ -1,3 +1,6 @@
+import random
+
+
 MIN_VALUE = -100
 MAX_VALUE = 100
 MAX_COUNT = 1_000_000
@@ -20,3 +23,14 @@ def parse_values(text):
             raise ValueError(f"элементы должны быть в диапазоне {MIN_VALUE}..{MAX_VALUE}")
         values.append(value)
     return values
+
+
+def fill(count, low=MIN_VALUE, high=MAX_VALUE, seed=None):
+    """Создаёт массив из count целых чисел в диапазоне low..high."""
+    if not 1 <= count <= MAX_COUNT:
+        raise ValueError(f"количество элементов вне диапазона 1..{MAX_COUNT}")
+    if not MIN_VALUE <= low <= high <= MAX_VALUE:
+        raise ValueError(f"границы должны удовлетворять {MIN_VALUE} <= min <= max <= {MAX_VALUE}")
+
+    rng = random.Random(seed)
+    return [rng.randint(low, high) for _ in range(count)]
